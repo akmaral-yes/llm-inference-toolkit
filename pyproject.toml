@@ -1,0 +1,55 @@
+[project]
+name = "llm-inference-toolkit"
+version = "0.1.0"
+description = "A lightweight, production-grade LLM inference pipeline with batch support and prompt templating."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.11.0",
+    "tqdm>=4.67.3",
+    "transformers>=5.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-mock>=3.15.1",
+    "ruff>=0.15.12",
+]
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+# Add the `line-too-long` rule to the enforced rule set.
+extend-select = ["E501"]
+select = [
+    # pycodestyle
+    "E",
+    "W",
+
+    # pyflakes
+    "F",
+
+    # isort
+    "I",
+
+    # flake8-comprehensions
+    "C4",
+
+    # pyupgrade
+    "UP",
+
+    # simplify
+    "SIM",
+
+    # return checks
+    "RET",
+
+    # unused arguments
+    "ARG",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
